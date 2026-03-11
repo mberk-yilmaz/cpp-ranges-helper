@@ -1,0 +1,154 @@
+{
+  "name": "cpp-ranges-helper",
+  "displayName": "C++ Ranges Helper",
+  "description": "AST-based hover docs, pipeline analysis, and rewrite suggestions for C++ ranges, views, and modern algorithms",
+  "version": "0.1.0",
+  "publisher": "mberk",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mberk-yilmaz/cpp-ranges-helper.git"
+  },
+  "homepage": "https://github.com/mberk-yilmaz/cpp-ranges-helper",
+  "bugs": {
+    "url": "https://github.com/mberk-yilmaz/cpp-ranges-helper/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "c++",
+    "cpp",
+    "ranges",
+    "views",
+    "pipeline",
+    "c++23",
+    "c++20"
+  ],
+  "activationEvents": [
+    "onLanguage:cpp",
+    "onLanguage:c"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cppranges.selectCppVersion",
+        "title": "C++ Ranges Helper: Select Target C++ Version"
+      },
+      {
+        "command": "cppranges.showCacheStats",
+        "title": "C++ Ranges Helper: Show Cache Stats"
+      },
+      {
+        "command": "cppranges.clearCache",
+        "title": "C++ Ranges Helper: Clear Cache"
+      },
+      {
+        "command": "cppranges.showRewriteOptions",
+        "title": "C++ Ranges Helper: Show Rewrite Options"
+      }
+    ],
+    "configuration": {
+      "title": "C++ Ranges Helper",
+      "properties": {
+        "cppranges.cppVersion": {
+          "type": "string",
+          "enum": [
+            "20",
+            "23",
+            "26"
+          ],
+          "enumDescriptions": [
+            "C++20 — core range adapters: filter, transform, take, drop, join, reverse, iota, ...",
+            "C++23 — adds stride, chunk, zip, enumerate, cartesian_product, repeat, to, ...",
+            "C++26 — future/proposed extensions (no warnings for any current range adapter)"
+          ],
+          "default": "23",
+          "markdownDescription": "Target C++ standard version. Views and algorithms not available in the selected standard will be **underlined in yellow** as warnings."
+        },
+        "cppranges.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable the C++ Ranges Helper extension."
+        },
+        "cppranges.inlayHints.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show inlay hints for range pipeline output types."
+        },
+        "cppranges.inlayHints.dataFlowPreview": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show data flow preview in inlay hint tooltips."
+        },
+        "cppranges.inlayHints.rewriteOverlay": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a left-side inlay overlay text (Rewrite options available) on code blocks that support rewrite quick fixes."
+        },
+        "cppranges.hover.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show rich hover documentation for std::views and std::ranges symbols."
+        },
+        "cppranges.refactoring.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable AST-based refactoring code actions."
+        },
+        "cppranges.codeLens.rewriteHints": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show CodeLens text above loops/calls that can be rewritten with ranges quick fixes. Off by default because some themes render unresolved CodeLens as faint dots."
+        },
+        "cppranges.cache.maxSize": {
+          "type": "number",
+          "default": 50,
+          "description": "Maximum number of parsed documents to keep in the LRU cache."
+        },
+        "cppranges.debug": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable debug logging to the Output Channel."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "tsc -p ./",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.7",
+    "@types/node": "20.x",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.14.1",
+    "@typescript-eslint/parser": "^7.14.1",
+    "@vscode/test-cli": "^0.0.9",
+    "@vscode/test-electron": "^2.4.0",
+    "copy-webpack-plugin": "^12.0.2",
+    "eslint": "^8.57.0",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.4.5",
+    "webpack": "^5.92.1",
+    "webpack-cli": "^5.1.4"
+  },
+  "dependencies": {
+    "tree-sitter-cpp": "^0.22.3",
+    "tree-sitter-wasms": "^0.1.13",
+    "web-tree-sitter": "^0.22.6"
+  }
+}
